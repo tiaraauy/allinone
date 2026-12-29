@@ -1,0 +1,10 @@
+node_modules/
+desktop/out/
+desktop/dist/
+/build/
+.dart_tool/
+.superpowers/
+.idea/
+*.iml
+.flutter-plugins-dependencies
+
