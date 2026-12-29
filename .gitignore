@@ -7,4 +7,5 @@ desktop/dist/
 .idea/
 *.iml
 .flutter-plugins-dependencies
+docs/
 
