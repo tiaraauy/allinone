@@ -1,0 +1,38 @@
+{
+  "name": "hidup-2027",
+  "productName": "Hidup 2027",
+  "version": "1.0.0",
+  "description": "Pelacak rencana, tugas, dan keuangan 2027",
+  "main": "./out/main/index.js",
+  "author": "Hidup 2027",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dist": "electron-vite build && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@fontsource/plus-jakarta-sans": "5.1.0",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/dom": "10.4.0",
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "electron": "33.2.0",
+    "electron-builder": "25.1.8",
+    "electron-vite": "2.3.0",
+    "jsdom": "25.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  },
+  "allowScripts": {
+    "electron@33.2.0": true,
+    "esbuild@0.21.5": true
+  }
+}

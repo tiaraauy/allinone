@@ -1,0 +1,21 @@
+:root {
+  --bg: #ffffff;
+  --ink: #1f1b2e;
+  --mut: #8a84a0;
+  --line: #efedf5;
+  --soft: #f6f5fa;
+  --pink: #ffd9e6;
+  --lilac: #e9e2fd;
+  --mint: #d6f3e4;
+  --peach: #ffe6cf;
+  --sky: #dcecff;
+  --lemon: #f7f5c4;
+  --r-page: 24px;
+  --r-card: 20px;
+  --r-sm: 14px;
+  --r-pill: 99px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
+h1 { font-size: 30px; font-weight: 800; letter-spacing: -1px; margin: 0; }
+.page { padding: 22px 28px; }

@@ -1,0 +1,233 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+.db{--ink:#1f1b2e;--mut:#8a84a0;--line:#efedf5;--soft:#f6f5fa;--pink:#ffd9e6;--lil:#e9e2fd;--mint:#d6f3e4;--peach:#ffe6cf;--sky:#dcecff;--lemon:#f7f5c4;
+  background:#fff;border-radius:24px;padding:22px 26px 28px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);font-size:13px;box-shadow:0 10px 40px #6d5bd01f;text-align:left;margin-bottom:26px}
+.cap{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;margin:0 0 10px}
+.top{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav span{padding:7px 14px;border-radius:99px;color:var(--mut);font-weight:600}
+.nav span.on{background:var(--ink);color:#fff}
+.date{color:var(--mut);font-weight:600}
+.head{display:flex;align-items:center;gap:16px;margin:24px 0 20px}
+.head h1{font-size:30px;font-weight:800;letter-spacing:-1px;margin:0}
+.head p{margin:4px 0 0;color:var(--mut);font-weight:500;font-size:14px}
+.btn{margin-left:auto;background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-weight:700;border:0;font-family:inherit;font-size:13px}
+.lbl{font-weight:700;font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.lbl a{font-size:12px;color:var(--mut);font-weight:600;text-decoration:none}
+.mut{color:var(--mut)}
+.dn{position:relative;display:grid;place-items:center;flex:none}
+.dn .v{position:absolute;font-weight:800}
+.tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:600;font-size:12px}
+.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Rencana */
+.rp{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.pc.sel{border-color:var(--ink)}
+.pc .r1{display:flex;align-items:center;gap:12px}
+.pc b{font-size:15px}
+.pc .nx{background:#ffffffb3;border-radius:12px;padding:8px 10px;font-weight:600}
+.pc .nx small{display:block;color:var(--mut);font-weight:600;font-size:11px}
+.pc .ef{font-size:12px;font-weight:600;color:#5d5672}
+.add-p{border:1.5px dashed #ddd9e8;border-radius:22px;display:grid;place-items:center;color:var(--mut);font-weight:700;min-height:120px}
+.det{border:1px solid var(--line);border-radius:24px;padding:18px}
+.det h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.det .sub{color:var(--mut);font-weight:500;margin:4px 0 14px}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.st{position:relative;padding:7px 0;display:flex;justify-content:space-between;gap:10px}
+.st:before{content:"";position:absolute;left:-23px;top:9px;width:14px;height:14px;border-radius:50%;border:2px solid #cfcadd;background:#fff}
+.st.ok:before{background:#6c8fe0;border-color:#6c8fe0}
+.st.now:before{border-color:#6c8fe0;box-shadow:0 0 0 4px #dcecff}
+.st.ok .t{color:var(--mut);text-decoration:line-through}
+.st .t{font-weight:600}
+.st .d{color:var(--mut);font-weight:600;font-size:12px;white-space:nowrap}
+.st.now .d{color:#d9483b}
+.link{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.link div{background:var(--soft);border-radius:16px;padding:12px}
+.link b{display:block;font-size:17px;margin-top:2px}
+.link span{color:var(--mut);font-weight:600;font-size:12px}
+
+/* Tugas */
+.tg{display:grid;grid-template-columns:1fr 1.35fr;gap:26px}
+.task{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:18px;margin-bottom:9px}
+.task .bx{width:20px;height:20px;border-radius:7px;border:2px solid var(--ink);flex:none}
+.task.done .bx{background:var(--ink)}
+.task.done .t{text-decoration:line-through;color:var(--mut)}
+.task .t{font-weight:600;flex:1}
+.task .xp{font-size:11px;color:var(--mut);font-weight:700}
+.inp{border:1.5px dashed #ddd9e8;border-radius:18px;padding:13px 15px;color:var(--mut);font-weight:600}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wd{background:var(--soft);border-radius:18px;padding:10px 8px;min-height:190px}
+.wd.td{background:var(--lil)}
+.wd h4{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between}
+.wd.td h4{color:var(--ink)}
+.mt{background:#fff;border-radius:10px;padding:6px 7px;font-size:11px;font-weight:600;margin-bottom:6px;border-left:0;line-height:1.3}
+.mt i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.mt.done{color:var(--mut);text-decoration:line-through}
+.wsum{display:flex;gap:10px;margin-top:12px}
+.wsum div{flex:1;border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px}
+.wsum b{display:block;font-size:18px}
+.wsum span{font-weight:600;font-size:12px;color:#5d5672}
+
+/* Kalender */
+.kl{display:grid;grid-template-columns:1.7fr 1fr;gap:26px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mg .hd{text-align:center;font-weight:700;color:var(--mut);font-size:12px;padding-bottom:2px}
+.cell{border-radius:14px;background:var(--soft);min-height:70px;padding:6px;font-weight:700;font-size:12px}
+.cell.out{background:transparent;color:#d0cce0}
+.cell.today{background:var(--ink);color:#fff}
+.cell.pick{outline:2px solid var(--ink)}
+.ev{display:block;font-size:10px;font-weight:700;border-radius:7px;padding:2px 5px;margin-top:4px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd{border:1px solid var(--line);border-radius:24px;padding:18px}
+.dd h2{margin:0 0 2px;font-size:20px;font-weight:800;letter-spacing:-.5px}
+.it{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.it:last-of-type{border:0}
+.it .tm{font-weight:800;width:46px;flex:none}
+.it b{display:block}
+.it small{color:var(--mut);font-weight:600}
+.legend{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;font-weight:600;font-size:12px;color:#5d5672}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* Catatan */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.nt{border-radius:18px;padding:16px 16px 14px;font-weight:600;line-height:1.5;position:relative;font-size:14px}
+.nt small{display:block;color:#0000006b;font-weight:600;font-size:11px;margin-top:10px}
+.nt .pin{position:absolute;top:-8px;left:50%;transform:translateX(-50%)}
+.nt.write{border:1.5px dashed #ddd9e8;color:var(--mut);background:#fff;min-height:130px}
+.foxnote{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.bub{background:var(--lil);border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:600}
+
+.tg>div:last-child{display:flex;flex-direction:column}
+.wrows{display:flex;flex-direction:column;gap:8px;flex:1}
+.wrows .wr{flex:1}
+.wr{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:9px 12px;min-height:44px}
+.wr.td{background:var(--lil)}
+.wl{width:52px;flex:none;display:flex;align-items:baseline;gap:6px}
+.wl b{font-size:13px}.wl span{color:var(--mut);font-weight:700;font-size:12px}
+.wt{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.ch{background:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.ch i{width:8px;height:8px;border-radius:50%}
+.ch.done{color:var(--mut);text-decoration:line-through}
+.rest{color:var(--mut);font-weight:600;font-size:12px;padding:5px 0}
+.plus{width:26px;height:26px;border-radius:50%;border:1.5px dashed #d3cfe0;color:var(--mut);display:grid;place-items:center;font-weight:700}
+.wc{font-weight:800;color:var(--mut);font-size:12px;width:30px;text-align:right}
+.wr.td .wc{color:var(--ink)}
+
+.tg3{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:stretch}
+.quest{display:flex;gap:14px;align-items:center;background:var(--lil);border-radius:22px;padding:14px 16px;margin-bottom:14px;position:relative;overflow:hidden}
+.quest .fx{flex:none}
+.quest .fx.jump{animation:hop .45s steps(3) 2}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.quest b{font-size:15px;display:block}
+.quest small{color:#6a5fa0;font-weight:600}
+.pips{display:flex;gap:5px;margin-top:8px}
+.pips i{width:26px;height:10px;border-radius:3px;background:#ffffffb3}
+.pips i.on{background:#8b7cf6}
+.chest{margin-left:auto;flex:none;transition:transform .3s}
+.chest.open{transform:scale(1.15) rotate(-6deg)}
+.t3{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:18px;margin-bottom:8px;cursor:pointer;border:1.5px solid var(--line);background:#fff;position:relative;transition:.2s}
+.t3 .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.t3 .tt{flex:1}
+.t3 .tt b{display:block;font-weight:700}
+.t3 .tt small{color:var(--mut);font-weight:600;font-size:11.5px}
+.t3 .xpc{font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;background:var(--soft);color:#6a5fa0}
+.t3 .bx{width:24px;height:24px;border-radius:8px;border:2px solid var(--ink);flex:none;display:grid;place-items:center}
+.t3.done{background:var(--soft);border-color:transparent}
+.t3.done .tt b{text-decoration:line-through;color:var(--mut)}
+.t3.done .bx{background:var(--ink)}
+.t3.done .bx:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-1px)}
+.float{position:absolute;right:60px;top:4px;font-weight:800;color:#8b7cf6;animation:up .9s ease-out forwards;pointer-events:none}
+@keyframes up{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
+.wk3{display:flex;flex-direction:column;gap:8px;flex:1}
+.w3{flex:1;display:flex;align-items:center;gap:12px;border-radius:18px;padding:8px 12px;background:var(--soft);position:relative}
+.w3 .dl{width:46px;flex:none}
+.w3 .dl b{display:block;font-size:14px}
+.w3 .dl span{color:var(--mut);font-weight:700;font-size:11px}
+.w3 .chs{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.w3 .meter{display:flex;gap:3px;flex:none}
+.w3 .meter i{width:9px;height:18px;border-radius:3px;background:#e4e1ee}
+.w3 .stk{position:absolute;right:-6px;top:-8px;transform:rotate(12deg)}
+.w3.perfect{background:#fdf3c9}
+.w3.today{background:var(--lil);box-shadow:inset 0 0 0 2px #8b7cf6}
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.sum3 .dn{display:grid!important}
+.sum3>div{border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center}
+.sum3 b{display:block;font-size:17px;white-space:nowrap}
+.sum3 span{display:block;font-size:11.5px;font-weight:600;color:#5d5672}
+</style>
+<h2>Tugas versi fun</h2>
+<p class="subtitle">Sekarang ada <b>misi harian dengan peti harta</b>, setiap tugas memberi <b>+20 XP</b> yang melayang saat dicentang, ikon piksel per rencana, hari yang semua tugasnya selesai dapat <b>stiker bintang</b>, dan meteran warna per hari. Coba centang tugas sampai misinya selesai.</p>
+<div class="db">
+  <div class="top"><div class="logo"><span data-px="star"></span>Hidup 2027</div>
+    <div class="nav"><span>Dashboard</span><span>Rencana</span><span class="on">Tugas</span><span>Kalender</span><span>Keuangan</span><span>Catatan</span></div><div class="date">Rabu, 12 Mei</div></div>
+  <div class="head"><div><h1>Tugas</h1><p>Minggu 10–16 Mei</p></div>
+    <div class="chips" style="margin-left:auto"><span class="on">Semua</span><span>IELTS</span><span>Jerman</span><span>KKN</span><span>Magang</span><span>Lainnya</span></div></div>
+  <div class="tg3">
+    <div>
+      <div class="quest"><span class="fx" data-px="fox"></span><div><b>Misi hari ini</b><small id="qt">Selesaikan 2 tugas lagi sebelum jam 12</small><div class="pips"><i class="on"></i><i></i><i></i></div></div><span class="chest" data-px="chest"></span></div>
+      <div class="t3 done"><div class="ic" style="background:var(--sky)"><span data-px="book"></span></div><div class="tt"><b>Listening section 2</b><small>IELTS · Pagi · 30 menit</small></div><span class="xpc">+20 XP</span><span class="bx"></span></div>
+<div class="t3"><div class="ic" style="background:var(--lemon)"><span data-px="de"></span></div><div class="tt"><b>Hafal 20 vokab Jerman</b><small>Jerman · Tahapan: Modul A1.2</small></div><span class="xpc">+20 XP</span><span class="bx"></span></div>
+<div class="t3"><div class="ic" style="background:var(--pink)"><span data-px="bag"></span></div><div class="tt"><b>Kirim CV ke 2 perusahaan</b><small>Magang · Deadline 18 Mei</small></div><span class="xpc">+20 XP</span><span class="bx"></span></div>
+<div class="t3"><div class="ic" style="background:var(--mint)"><span data-px="tree"></span></div><div class="tt"><b>Rapat proker KKN</b><small>KKN · 19.00 · Zoom</small></div><span class="xpc">+20 XP</span><span class="bx"></span></div>
+<div class="t3"><div class="ic" style="background:var(--peach)"><span data-px="heart"></span></div><div class="tt"><b>Cuci baju</b><small>Lainnya · Kapan saja</small></div><span class="xpc">+20 XP</span><span class="bx"></span></div>
+<div class="inp">+ Tulis tugas, tekan Enter</div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div class="lbl">Minggu ini <a href="#">Minggu depan</a></div>
+      <div class="wk3"><div class="w3 perfect"><div class="dl"><b>Sen</b><span>10 Mei</span></div><div class="chs"><span class="ch done"><i style="background:#6c8fe0"></i>Reading 1</span><span class="ch done"><i style="background:#c9a91e"></i>Vokab 20</span><span class="ch done"><i style="background:#e8709b"></i>Riset 5 PT</span><span class="plus">+</span></div><div class="meter"><i style="background:#6c8fe0"></i><i style="background:#c9a91e"></i><i style="background:#e8709b"></i></div><span class="stk" data-px="stamp"></span></div>
+<div class="w3"><div class="dl"><b>Sel</b><span>11 Mei</span></div><div class="chs"><span class="ch done"><i style="background:#6c8fe0"></i>Writing task 1</span><span class="ch done"><i style="background:#3fae7d"></i>Survei lokasi</span><span class="ch"><i style="background:#e8709b"></i>Update CV</span><span class="plus">+</span></div><div class="meter"><i style="background:#6c8fe0"></i><i style="background:#3fae7d"></i><i style="background:#e4e1ee"></i></div></div>
+<div class="w3 today"><div class="dl"><b>Rab</b><span>12 Mei</span></div><div class="chs"><span class="ch done"><i style="background:#6c8fe0"></i>Listening 2</span><span class="ch"><i style="background:#c9a91e"></i>Vokab 20</span><span class="ch"><i style="background:#e8709b"></i>Kirim CV</span><span class="ch"><i style="background:#3fae7d"></i>Rapat KKN</span><span class="ch"><i style="background:#9b98a8"></i>Cuci baju</span><span class="plus">+</span></div><div class="meter"><i style="background:#6c8fe0"></i><i style="background:#e4e1ee"></i><i style="background:#e4e1ee"></i><i style="background:#e4e1ee"></i><i style="background:#e4e1ee"></i></div></div>
+<div class="w3"><div class="dl"><b>Kam</b><span>13 Mei</span></div><div class="chs"><span class="ch"><i style="background:#6c8fe0"></i>Speaking part 2</span><span class="ch"><i style="background:#c9a91e"></i>Kelas Jerman</span><span class="plus">+</span></div><div class="meter"><i style="background:#e4e1ee"></i><i style="background:#e4e1ee"></i></div></div>
+<div class="w3"><div class="dl"><b>Jum</b><span>14 Mei</span></div><div class="chs"><span class="ch"><i style="background:#6c8fe0"></i>Mock test</span><span class="plus">+</span></div><div class="meter"><i style="background:#e4e1ee"></i></div></div>
+<div class="w3"><div class="dl"><b>Sab</b><span>15 Mei</span></div><div class="chs"><span class="ch"><i style="background:#6c8fe0"></i>Daftar tes IELTS</span><span class="plus">+</span></div><div class="meter"><i style="background:#e4e1ee"></i></div></div>
+<div class="w3"><div class="dl"><b>Min</b><span>16 Mei</span></div><div class="chs"><span class="rest">Hari istirahat, rubahnya juga tidur</span><span class="plus">+</span></div><div class="meter"></div></div>
+</div>
+    </div>
+  </div>
+  <div class="sum3">
+        <div style="background:var(--peach)"><span data-dn="67" data-col="#e88a4a" data-sz="44"></span><div><b>12/18</b><span>tugas minggu ini</span></div></div>
+        <div style="background:var(--mint)"><span data-px="coin"></span><div><b id="xpw">+240 XP</b><span>minggu ini</span></div></div>
+        <div style="background:var(--pink)"><span data-px="fire"></span><div><b>Combo 1 hari</b><span>semua tugas tuntas</span></div></div>
+</div>
+</div>
+<script>
+(function(){
+  const C={n:'#d9b48a',K:'#3b2d3f',O:'#f28b50',W:'#fff8f0',P:'#ff9fb8',E:'#3b2d3f',Y:'#f5c842',y:'#e0a922',G:'#5cc28a',B:'#6c8fe0',R:'#e5484d',N:'#9b6b4a',L:'#ffffff'};
+  const mirror=rows=>rows.map(r=>r+[...r].reverse().join(''));
+  const S={
+    fox:{s:3,g:mirror([".K.....",".KK....",".KOK...",".KOOKKK","KOOOOOO","KOOOOOO","KOEEOOO","KOEEOOO","KPWWWWW",".KWWWWK","..KWWWW","...KKKK","..KOOWW",".KOOOWW",".KOOOWW",".KKKKKK"])},
+    heart:{s:2,g:["........",".PP..PP.","PPPPPPPP","PPPPPPPP",".PPPPPP.","..PPPP..","...PP..."]},
+    star:{s:2.5,g:["...YY...","...YY...","YYYYYYYY",".YYYYYY.","..YYYY..",".YY..YY.","YY....YY"]},
+    coin:{s:3,g:["..YYYY..",".YyyyyY.","YyYYYYyY","YyYyyYyY","YyYyyYyY","YyYYYYyY",".YyyyyY.","..YYYY.."]},
+    book:{s:2.2,g:["BBBBBBBB","BLLLLLLB","BLBBBBLB","BLLLLLLB","BLBBBLLB","BLLLLLLB","BBBBBBBB"]},
+    de:{s:2.2,g:["KKKKKKKK","KKKKKKKK","RRRRRRRR","RRRRRRRR","YYYYYYYY","YYYYYYYY"]},
+    tree:{s:2.2,g:["...GG...","..GGGG..",".GGGGGG.","GGGGGGGG","..GGGG..","...NN...","...NN..."]},
+    chest:{s:4,g:["..NNNNNN..",".NnnnnnnN.","NnnnnnnnnN","NNNNNNNNNN","NYYYyyYYYN","NnnnYYnnnN","NnnnnnnnnN","NNNNNNNNNN"]},
+    stamp:{s:3,g:["...YY...","..YYYY..","YYYYYYYY",".YYYYYY.","..YYYY..",".YY..YY."]},
+    fire:{s:3,g:["...R....","..RR..R.","..RYR.RR",".RYYRRR.","RRYYYYRR","RYYYYYYR",".RYYYYR.","..RRRR.."]},
+    bag:{s:2.2,g:["..NNNN..","..N..N..","NNNNNNNN","NOOOOOON","NOONNOON","NOOOOOON","NNNNNNNN"]}
+  };
+  function svg(n){const {s,g}=S[n];const w=g[0].length,h=g.length;let r='';
+    g.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[ch]}"/>`;}));
+    return `<svg width="${w*s}" height="${h*s}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" style="display:inline-block;vertical-align:middle;margin-right:6px">${r}</svg>`;}
+  document.querySelectorAll('[data-px]').forEach(el=>el.innerHTML=svg(el.dataset.px));
+  document.querySelectorAll('[data-dn]').forEach(el=>{const p=+el.dataset.dn,sz=+el.dataset.sz,r=40,c=2*Math.PI*r;el.className='dn';
+    el.innerHTML=`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="transform:rotate(-90deg);display:block"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#ffffffcc" stroke-width="14"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="#0000000d" stroke-width="14"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${el.dataset.col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}"/></svg><span class="v" style="font-size:${sz/4.4}px">${p}%</span>`;});
+  let xp=240,done=1;const fx=document.querySelector('.quest .fx'),ch=document.querySelector('.chest');
+  document.querySelectorAll('.t3').forEach(t=>t.addEventListener('click',()=>{
+    if(t.classList.contains('done'))return;t.classList.add('done');done++;xp+=20;
+    const f=document.createElement('span');f.className='float';f.textContent='+20 XP';t.appendChild(f);setTimeout(()=>f.remove(),900);
+    fx.classList.remove('jump');void fx.offsetWidth;fx.classList.add('jump');
+    document.querySelectorAll('.pips i').forEach((p,i)=>p.classList.toggle('on',i<Math.min(done,3)));
+    document.getElementById('xpw').textContent='+'+xp+' XP';
+    const q=document.getElementById('qt');
+    if(done>=3){ch.classList.add('open');q.textContent='Misi selesai! Peti terbuka: +50 XP bonus';}
+    else q.textContent='Selesaikan '+(3-done)+' tugas lagi sebelum jam 12';
+  }));
+})();
+</script>
